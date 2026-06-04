@@ -1,15 +1,13 @@
 import { useGitHub } from './hooks/useGitHub';
-import SearchBar from './components/SearchBar';
 import UserProfile from './components/UserProfile';
 import RepoList from './components/RepoList';
 import RepoSkeleton from './components/RepoSkeleton';
 import LanguageChart from './components/LanguageChart';
 import ErrorMessage from './components/ErrorMessage';
+import HeroPage from './components/HeroPage';
+import TopBar from './components/TopBar';
 import './App.css';
 
-/**
- * Main Application Component for GitExplorer.
- */
 function App() {
   const {
     userData,
@@ -20,57 +18,61 @@ function App() {
     sortBy,
     setSortBy,
     searchUser,
-    loadMore
+    loadMore,
   } = useGitHub();
 
   return (
-    <div className="app-container">
-      <header className="app-header">
-        <h1 className="app-title">GitExplorer</h1>
-        <p className="app-subtitle">Search GitHub profiles and repositories</p>
-      </header>
+    <div>
+      <TopBar
+        onSearch={searchUser}
+        loading={loading}
+        hasResults={!!userData}
+      />
 
-      <main className="app-main">
-        <SearchBar onSearch={searchUser} loading={loading} />
+      {/* Error always visible below navbar */}
+      {error && <ErrorMessage message={error} />}
 
-        {error && <ErrorMessage message={error} />}
+      {/* Landing hero — shown when no results yet */}
+      {!userData && !loading && (
+        <HeroPage onSearch={searchUser} loading={loading} />
+      )}
 
-        {loading && !userData && (
-          <div className="skeleton-container">
-            {[...Array(6)].map((_, i) => (
-              <RepoSkeleton key={i} />
-            ))}
+      {/* Loading skeletons before first result */}
+      {loading && !userData && (
+        <div className="results-wrapper">
+          <div className="skeleton-grid">
+            {[...Array(6)].map((_, i) => <RepoSkeleton key={i} />)}
           </div>
-        )}
+        </div>
+      )}
 
-        {userData && (
-          <div className="content-container">
-            <div className="sidebar">
+      {/* Results */}
+      {userData && (
+        <div className="results-wrapper">
+          <div className="results-layout">
+            <aside className="sidebar">
               <UserProfile user={userData} />
               <LanguageChart repos={sortedRepos} />
-            </div>
-            
-            <div className="main-content">
-              {loading && userData ? (
-                // Show skeletons if loading subsequent searches while having old data
-                <div className="skeleton-container">
-                  {[...Array(6)].map((_, i) => (
-                    <RepoSkeleton key={i} />
-                  ))}
+            </aside>
+
+            <main className="main-col">
+              {loading ? (
+                <div className="skeleton-grid">
+                  {[...Array(6)].map((_, i) => <RepoSkeleton key={i} />)}
                 </div>
               ) : (
-                <RepoList 
-                  repos={sortedRepos} 
-                  hasMore={hasMore} 
-                  onLoadMore={loadMore} 
-                  sortBy={sortBy} 
-                  onSortChange={setSortBy} 
+                <RepoList
+                  repos={sortedRepos}
+                  hasMore={hasMore}
+                  onLoadMore={loadMore}
+                  sortBy={sortBy}
+                  onSortChange={setSortBy}
                 />
               )}
-            </div>
+            </main>
           </div>
-        )}
-      </main>
+        </div>
+      )}
     </div>
   );
 }

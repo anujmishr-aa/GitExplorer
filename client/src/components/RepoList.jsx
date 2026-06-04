@@ -21,26 +21,28 @@ export default function RepoList({ repos, hasMore, onLoadMore, sortBy, onSortCha
 
   return (
     <div className="repo-list-container">
-      <div className="sort-controls">
-        <span className="sort-label">Sort by:</span>
-        <button 
-          className={`sort-btn ${sortBy === 'updated' ? 'active' : ''}`}
-          onClick={() => onSortChange('updated')}
-        >
-          Last Updated
-        </button>
-        <button 
-          className={`sort-btn ${sortBy === 'stars' ? 'active' : ''}`}
-          onClick={() => onSortChange('stars')}
-        >
-          Stars
-        </button>
-        <button 
-          className={`sort-btn ${sortBy === 'name' ? 'active' : ''}`}
-          onClick={() => onSortChange('name')}
-        >
-          Name
-        </button>
+      <div className="sort-row">
+        <span className="sort-count">Sort by:</span>
+        <div className="sort-btns">
+          <button 
+            className={`sort-btn ${sortBy === 'updated' ? 'active' : ''}`}
+            onClick={() => onSortChange('updated')}
+          >
+            Last Updated
+          </button>
+          <button 
+            className={`sort-btn ${sortBy === 'stars' ? 'active' : ''}`}
+            onClick={() => onSortChange('stars')}
+          >
+            Stars
+          </button>
+          <button 
+            className={`sort-btn ${sortBy === 'name' ? 'active' : ''}`}
+            onClick={() => onSortChange('name')}
+          >
+            Name
+          </button>
+        </div>
       </div>
 
       <div className="repo-grid">

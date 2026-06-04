@@ -1,11 +1,11 @@
 # GitExplorer
 
-GitExplorer is a full-stack web application designed to search for GitHub profiles and explore their public repositories. It implements a clean, dark-themed user interface to present user statistics, a pie chart of language distributions across repositories, and detailed information about each repository. It uses an Express backend to fetch data from the GitHub API and an in-memory cache to manage rate limits efficiently.
+This repository contains my submission for the Studio Graphene full-stack engineering exercise. GitExplorer is a full-stack web application designed to search for GitHub profiles and explore their public repositories. It implements a clean, dark-themed user interface to present user statistics, a visual chart of language distributions, and detailed information about each repository. It uses an Express backend to proxy the GitHub API and an in-memory cache to manage rate limits efficiently without hitting the GitHub API directly from the frontend.
 
 ## Live Demo Links
 
-- **Frontend**: [Vercel / Netlify URL pending]
-- **Backend**: [Render / Railway URL pending]
+*Pending Deployment* 
+(This project is currently configured to run locally. If deployed to Vercel/Render, the live URLs would be placed here.)
 
 ## Tech Stack
 
@@ -80,13 +80,13 @@ github-explorer/
 │   ├── public/                    # Static assets
 │   ├── src/                       # Application source code
 │   │   ├── components/            # Reusable React components
-│   │   │   ├── SearchBar.jsx      # Search input with debounce support
+│   │   │   ├── TopBar.jsx         # Header and inline search input
+│   │   │   ├── HeroPage.jsx       # Landing page with search and feature cards
 │   │   │   ├── UserProfile.jsx    # Displays GitHub user details and stats
 │   │   │   ├── RepoList.jsx       # Grid rendering repository cards
 │   │   │   ├── RepoCard.jsx       # Individual repository display with expand toggle
 │   │   │   ├── RepoSkeleton.jsx   # Shimmer effect placeholder for loading
-│   │   │   ├── LanguageChart.jsx  # Recharts pie chart for language distribution
-│   │   │   ├── RecentSearches.jsx # Displays recently searched usernames
+│   │   │   ├── LanguageChart.jsx  # Recharts chart for language distribution
 │   │   │   └── ErrorMessage.jsx   # Error UI display
 │   │   ├── hooks/                 # Custom React hooks
 │   │   │   ├── useGitHub.js       # Manages GitHub API state and fetching logic
@@ -118,9 +118,9 @@ github-explorer/
 
 ## Next Steps
 
-- Add GitHub token auth UI so users can provide their own token.
-- Persist recent searches to backend instead of localStorage.
-- Add repo search/filter by language or topic.
-- Add rate limit indicator showing remaining API calls.
-- Write more comprehensive test coverage.
-- Add dark/light mode toggle.
+- **What I chose not to do**: I initially implemented a "recently searched" feature using localStorage. However, based on user experience testing and feedback, I removed it in favor of a cleaner hero design and an explicit "Suggested User" button. I also removed search-as-you-type debouncing, as it triggered too prematurely during typical username typing, opting for an explicit "Enter/Click" flow instead.
+- **What I would build next**: 
+  - Add GitHub token auth UI so users can provide their own token to avoid shared rate limits.
+  - Add repository search/filter by language or topic within the user's profile.
+  - Replace the in-memory cache with Redis for persistence across server restarts.
+  - Expand test coverage to the frontend React components using React Testing Library.
