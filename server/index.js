@@ -10,9 +10,9 @@ const githubRouter = require('./routes/github');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
-const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5173';
 
-app.use(cors({ origin: CLIENT_URL }));
+// Allow all origins so Vercel can fetch the API without CORS errors
+app.use(cors());
 app.use(express.json());
 
 // Basic health route
