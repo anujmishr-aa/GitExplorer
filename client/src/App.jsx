@@ -1,122 +1,78 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useGitHub } from './hooks/useGitHub';
+import SearchBar from './components/SearchBar';
+import UserProfile from './components/UserProfile';
+import RepoList from './components/RepoList';
+import RepoSkeleton from './components/RepoSkeleton';
+import LanguageChart from './components/LanguageChart';
+import ErrorMessage from './components/ErrorMessage';
+import './App.css';
 
+/**
+ * Main Application Component for GitExplorer.
+ */
 function App() {
-  const [count, setCount] = useState(0)
+  const {
+    userData,
+    sortedRepos,
+    loading,
+    error,
+    hasMore,
+    sortBy,
+    setSortBy,
+    searchUser,
+    loadMore
+  } = useGitHub();
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="app-container">
+      <header className="app-header">
+        <h1 className="app-title">GitExplorer</h1>
+        <p className="app-subtitle">Search GitHub profiles and repositories</p>
+      </header>
 
-      <div className="ticks"></div>
+      <main className="app-main">
+        <SearchBar onSearch={searchUser} loading={loading} />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        {error && <ErrorMessage message={error} />}
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        {loading && !userData && (
+          <div className="skeleton-container">
+            {[...Array(6)].map((_, i) => (
+              <RepoSkeleton key={i} />
+            ))}
+          </div>
+        )}
+
+        {userData && (
+          <div className="content-container">
+            <div className="sidebar">
+              <UserProfile user={userData} />
+              <LanguageChart repos={sortedRepos} />
+            </div>
+            
+            <div className="main-content">
+              {loading && userData ? (
+                // Show skeletons if loading subsequent searches while having old data
+                <div className="skeleton-container">
+                  {[...Array(6)].map((_, i) => (
+                    <RepoSkeleton key={i} />
+                  ))}
+                </div>
+              ) : (
+                <RepoList 
+                  repos={sortedRepos} 
+                  hasMore={hasMore} 
+                  onLoadMore={loadMore} 
+                  sortBy={sortBy} 
+                  onSortChange={setSortBy} 
+                />
+              )}
+            </div>
+          </div>
+        )}
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;
