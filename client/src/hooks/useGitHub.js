@@ -5,6 +5,8 @@ import { useState, useMemo } from 'react';
  *
  * @returns {Object} State and functions for GitHub data.
  */
+const API_URL = import.meta.env.VITE_API_URL || '';
+
 export function useGitHub() {
   const [userData, setUserData] = useState(null);
   const [repos, setRepos] = useState([]);
@@ -28,7 +30,7 @@ export function useGitHub() {
     setPage(1);
 
     try {
-      const response = await fetch(`/api/github/user/${encodeURIComponent(username)}`);
+      const response = await fetch(`${API_URL}/api/github/user/${encodeURIComponent(username)}`);
       
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
@@ -69,7 +71,7 @@ export function useGitHub() {
     setPage(nextPage);
     
     try {
-      const response = await fetch(`/api/github/user/${encodeURIComponent(searchQuery)}/repos?page=${nextPage}`);
+      const response = await fetch(`${API_URL}/api/github/user/${encodeURIComponent(searchQuery)}/repos?page=${nextPage}`);
       
       if (!response.ok) {
         throw new Error("Failed to load more repositories.");
