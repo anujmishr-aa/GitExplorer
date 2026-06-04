@@ -4,8 +4,8 @@ This repository contains my submission for the Studio Graphene full-stack engine
 
 ## Live Demo Links
 
-*Pending Deployment* 
-(This project is currently configured to run locally. If deployed to Vercel/Render, the live URLs would be placed here.)
+- **Frontend**: https://gitexplorer-neon.vercel.app/
+- **Backend**: https://gitexplorer-wx2m.onrender.com/
 
 ## Tech Stack
 
